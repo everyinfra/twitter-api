@@ -624,6 +624,12 @@ X (Twitter) 有 21 个能力，其中 20 个现在可用：关键词搜索、主
 }
 ```
 
+<!-- company-info -->
+## Company
+
+EveryInfra LLC · 30 N Gould St, Ste N, Sheridan, WY 82801, USA · +1 (307) 418-3419 · [everyinfra.com](https://everyinfra.com)
+<!-- /company-info -->
+
 ## License
 
 MIT

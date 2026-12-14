@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public X (Twitter) data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need an X (Twitter) account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra X (Twitter) API has 21 capabilities; 20 are available now. All are listed on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+This repo reads public X (Twitter) data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need an X (Twitter) account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra X (Twitter) API has 21 capabilities; 20 are available now. All are listed on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -23,7 +23,7 @@ python main.py posts <username> --out user_posts.csv
 - For `post` and `replies`, pass the `id` from a `search` result. It is the number after x.com/<username>/status/. Do not pass the full link.
 - For `user` and `posts`, pass the `author_username` from a `search` result.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -61,7 +61,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_mcp>
 
 ### Price
 
@@ -74,8 +74,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `user_posts` | $0.56 |
 
 - Billing is per call, about $0.00056 to $0.00079 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
-- Prices for the other 15 available X (Twitter) capabilities are on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_pricing>
+- Prices for the other 15 available X (Twitter) capabilities are on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -116,7 +116,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `reply_to_id` | ID of the post being replied to; absent when the post is not a reply and on some requests. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/twitter-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+All parameters and fields: <https://everyinfra.com/en/twitter-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_fields_search>
 
 #### `post` (post details)
 
@@ -153,7 +153,7 @@ All parameters and fields: <https://everyinfra.com/en/twitter-api/search?utm_sou
 | `author_banner_url` | Link to the author's profile banner image. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/twitter-api/post?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+All parameters and fields: <https://everyinfra.com/en/twitter-api/post?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_fields_post>
 
 #### `comments` (comments)
 
@@ -194,7 +194,7 @@ All parameters and fields: <https://everyinfra.com/en/twitter-api/post?utm_sourc
 | `author_banner_url` | Link to the author's profile banner image. |
 | `media` | Post images and videos: type (photo / video / animated_gif), url (image or video cover), width, height, duration_sec (video seconds), video_url (highest-bitrate mp4). |
 
-All parameters and fields: <https://everyinfra.com/en/twitter-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+All parameters and fields: <https://everyinfra.com/en/twitter-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_fields_comments>
 
 #### `profile` (profile or object details)
 
@@ -214,7 +214,7 @@ All parameters and fields: <https://everyinfra.com/en/twitter-api/comments?utm_s
 | `created_at` | Creation time, same format as posted_at. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/twitter-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+All parameters and fields: <https://everyinfra.com/en/twitter-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -257,7 +257,7 @@ All parameters and fields: <https://everyinfra.com/en/twitter-api/profile?utm_so
 | `hashtags` | Hashtags in the text, in order of appearance; absent when there are none. |
 | `mentions` | Usernames @-mentioned in the text. |
 
-All parameters and fields: <https://everyinfra.com/en/twitter-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+All parameters and fields: <https://everyinfra.com/en/twitter-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_fields_user_posts>
 
 ### FAQ
 
@@ -267,11 +267,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_faq>
 
 **Can I connect the X (Twitter) API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>. An agent can then search X (Twitter) content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_faq>. An agent can then search X (Twitter) content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use X (Twitter) data?**
 
@@ -302,7 +302,7 @@ The EveryInfra X (Twitter) API has 21 capabilities; 20 are available now:
 - thread
 - community posts
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=en_faq>
 
 ### Tested
 
@@ -318,7 +318,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 X (Twitter) 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 X (Twitter) 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。X (Twitter) 共 21 个能力，其中 20 个现在可用：<https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+本仓库用 Python 或 curl 读 X (Twitter) 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 X (Twitter) 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.79，失败和空结果不收费。X (Twitter) 共 21 个能力，其中 20 个现在可用：<https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -337,7 +337,7 @@ python main.py posts <username> --out user_posts.csv
 - `post` 和 `replies` 传 `search` 结果里的 `id`，就是 x.com/用户名/status/ 后面那串数字，不要传完整链接。
 - `user` 和 `posts` 传 `search` 结果里的 `author_username`。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -375,7 +375,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -388,8 +388,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 用户内容 | `user_posts` | $0.56 |
 
 - 按调用次数计费，每次约 $0.00056 到 $0.00079；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
-- X (Twitter) 其他 15 个可用能力的单价见平台页 <https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_pricing>
+- X (Twitter) 其他 15 个可用能力的单价见平台页 <https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -430,7 +430,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `reply_to_id` | 被回复的那条推文的 ID；不是回复时没有这个字段，部分请求不返回。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/twitter-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+完整参数和字段：<https://everyinfra.com/twitter-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_fields_search>
 
 #### `post`（单条内容）
 
@@ -467,7 +467,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_banner_url` | 作者主页横幅图链接。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/twitter-api/post?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+完整参数和字段：<https://everyinfra.com/twitter-api/post?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_fields_post>
 
 #### `comments`（评论）
 
@@ -508,7 +508,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `author_banner_url` | 作者主页横幅图链接。 |
 | `media` | 推文图片 / 视频：type（photo / video / animated_gif）、url（图片或视频封面）、width、height、duration_sec（视频秒数）、video_url（码率最高的 mp4）。 |
 
-完整参数和字段：<https://everyinfra.com/twitter-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+完整参数和字段：<https://everyinfra.com/twitter-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_fields_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -528,7 +528,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `created_at` | 创建时间，格式同 posted_at。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/twitter-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+完整参数和字段：<https://everyinfra.com/twitter-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -571,7 +571,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `hashtags` | 正文里的话题标签数组，按出现顺序；没有时不出现这个字段。 |
 | `mentions` | 正文里 @ 到的用户名。 |
 
-完整参数和字段：<https://everyinfra.com/twitter-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+完整参数和字段：<https://everyinfra.com/twitter-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_fields_user_posts>
 
 ### 常见问题
 
@@ -581,11 +581,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_faq>
 
 **能把 X (Twitter) 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>。Agent 能自己搜 X (Twitter) 内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_faq>。Agent 能自己搜 X (Twitter) 内容、读评论、查账号。
 
 **用 X (Twitter) 数据要注意哪些合规问题？**
 
@@ -593,7 +593,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 X (Twitter) 的哪些数据？**
 
-X (Twitter) 有 21 个能力，其中 20 个现在可用：关键词搜索、主页或对象详情、用户内容、单条内容、评论、热榜、粉丝列表、关注列表、媒体帖子、回复帖子、转推用户、按 ID 批量查资料、账号所在地与改名记录、是否关注、社群资料、社群搜索、用户搜索、视频口播文稿、推文自串、社群帖子。每个能力的参数和返回字段见平台页 <https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api>
+X (Twitter) 有 21 个能力，其中 20 个现在可用：关键词搜索、主页或对象详情、用户内容、单条内容、评论、热榜、粉丝列表、关注列表、媒体帖子、回复帖子、转推用户、按 ID 批量查资料、账号所在地与改名记录、是否关注、社群资料、社群搜索、用户搜索、视频口播文稿、推文自串、社群帖子。每个能力的参数和返回字段见平台页 <https://everyinfra.com/twitter-api?utm_source=github&utm_medium=example_repo&utm_campaign=twitter-api&utm_content=zh_faq>
 
 ### 实测记录
 
